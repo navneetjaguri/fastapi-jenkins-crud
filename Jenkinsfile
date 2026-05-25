@@ -48,8 +48,8 @@ pipeline {
                         // Remove any left-over test container
                         sh "docker rm -f ${TEST_CONTAINER_NAME} || true"
                         
-                        // Run test container
-                        sh "docker run -d --name ${TEST_CONTAINER_NAME} -p ${APP_PORT}:${APP_PORT} ${IMAGE_NAME}:${BUILD_NUMBER}"
+                        // Run test container without host port mapping to avoid port conflicts
+                        sh "docker run -d --name ${TEST_CONTAINER_NAME} ${IMAGE_NAME}:${BUILD_NUMBER}"
                         
                         // Wait for Uvicorn to initialize
                         echo 'Waiting 5 seconds for backend to start up...'
@@ -62,8 +62,8 @@ pipeline {
                         // Remove left-over test container on Windows
                         bat "docker rm -f ${TEST_CONTAINER_NAME} 2>nul || exit 0"
                         
-                        // Run test container on Windows
-                        bat "docker run -d --name ${TEST_CONTAINER_NAME} -p ${APP_PORT}:${APP_PORT} ${IMAGE_NAME}:${BUILD_NUMBER}"
+                        // Run test container without host port mapping on Windows to avoid port conflicts
+                        bat "docker run -d --name ${TEST_CONTAINER_NAME} ${IMAGE_NAME}:${BUILD_NUMBER}"
                         
                         // Wait for Uvicorn to initialize
                         echo 'Waiting 5 seconds for backend to start up...'
