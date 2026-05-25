@@ -9,19 +9,6 @@ pipeline {
     }
 
     stages {
-        stage('Prepare Workspace') {
-            steps {
-                script {
-                    if (isUnix()) {
-                        def hasProject = sh(script: '[ -d /project ]', returnStatus: true) == 0
-                        if (hasProject) {
-                            echo 'Mount /project detected. Copying source files to workspace...'
-                            sh 'cp -r /project/. .'
-                        }
-                    }
-                }
-            }
-        }
 
         stage('Verify Environment') {
             steps {
